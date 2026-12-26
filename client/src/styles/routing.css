@@ -1,0 +1,191 @@
+
+/* Dashboard routing layout */
+
+.routing-layout {
+    min-height: 100vh;
+    background: var(--background);
+}
+
+.routing-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 32px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.routing-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--primary);
+}
+
+.routing-brand h2 {
+    color: var(--text-primary);
+    font-size: 22px;
+}
+
+.routing-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 16px 32px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.routing-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.routing-link:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.routing-link.active {
+    background: var(--primary);
+    color: white;
+}
+
+.routing-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 32px;
+}
+
+/* Page placeholders */
+
+.page-heading {
+    margin-bottom: 24px;
+}
+
+.page-heading h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.placeholder-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 16px;
+    min-height: 340px;
+}
+
+.placeholder-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: var(--radius-lg);
+}
+
+.placeholder-card .badge {
+    gap: 6px;
+}
+
+/* Public pages */
+
+.public-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: var(--background);
+}
+
+.public-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+}
+
+.public-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    border-radius: var(--radius-lg);
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.public-card h1 {
+    font-size: 28px;
+}
+
+.public-card p {
+    font-size: 14px;
+}
+
+.public-link {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.public-link:hover {
+    text-decoration: underline;
+}
+
+.public-card .error-code {
+    font-size: 72px;
+    color: var(--primary);
+    line-height: 1;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+    .routing-header {
+        padding: 16px;
+    }
+
+    .routing-navigation {
+        padding: 12px 16px;
+    }
+
+    .routing-content {
+        padding: 20px 16px;
+    }
+
+    .routing-brand h2 {
+        font-size: 18px;
+    }
+
+    .page-heading h1 {
+        font-size: 24px;
+    }
+
+    .routing-link {
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+
+    .public-card {
+        padding: 24px;
+    }
+}
