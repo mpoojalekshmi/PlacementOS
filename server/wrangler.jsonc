@@ -1,0 +1,32 @@
+{
+    "name": "placementos-backend",
+    "main": "worker.js",
+    "compatibility_date": "2026-12-27",
+    "compatibility_flags": ["nodejs_compat"],
+    "workers_dev": true,
+
+    "vars": {
+        "NODE_ENV": "production",
+        "CLIENT_URL": "https://placementos.poojalekshmim556.workers.dev"
+    },
+
+    "durable_objects": {
+        "bindings": [
+            {
+                "name": "BACKEND",
+                "class_name": "PlacementBackend"
+            }
+        ]
+    },
+
+    "migrations": [
+        {
+            "tag": "v1",
+            "new_sqlite_classes": ["PlacementBackend"]
+        }
+    ],
+
+    "observability": {
+        "enabled": true
+    }
+}
