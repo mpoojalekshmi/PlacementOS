@@ -1,16 +1,18 @@
-# React + Vite
+# PlacementOS web client
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React 19 and Vite render the placement dashboard, study planner, application tracker, practice logs and interview preparation screens.
 
-Currently, two official plugins are available:
+![PlacementOS sign-in screen with empty fields](../docs/sign-in.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Start the client
 
-## React Compiler
+Start the [Express API](../README.md#local-setup) first. In this directory run `npm ci` and `npm run dev`. Open [localhost:5173](http://localhost:5173). Set `VITE_API_BASE_URL` only when the API differs from `http://localhost:8080/api`. Vite exposes client environment values to the browser.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- [App.jsx](src/App.jsx) defines public and protected routes. The API test page is development-only.
+- [AuthProvider.jsx](src/context/AuthProvider.jsx) manages the signed-in user.
+- [Axios configuration](src/api/axios.js) connects the [service modules](src/services) to Express.
+- [Pages](src/pages) compose the [feature components](src/components) and [styles](src/styles).
 
-## Expanding the ESLint configuration
+Run `npm run lint`, `npm run build` and `npm run preview`. Check the mobile navigation, the sign-in form and protected dashboard redirects. See the [project guide](../README.md) for backend setup and known gaps.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The client uses the [Vite React plugin](https://github.com/vitejs/vite-plugin-react) for development and Fast Refresh.
